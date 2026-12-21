@@ -33,17 +33,17 @@ const getQuestionLibraryWhitelist = () => {
   return questions.field.options;
 };
 
-test('library manifest identifies QuestionSetPapiJo 1.23.0', () => {
+test('library manifest identifies QuestionSetPapiJo 1.23.1', () => {
   const library = readJson('library.json');
 
   assert.equal(library.machineName, 'H5P.QuestionSetPapiJo');
   assert.deepEqual(
     [library.majorVersion, library.minorVersion, library.patchVersion],
-    [1, 23, 0]
+    [1, 23, 1]
   );
 });
 
-test('question-library whitelist adds only ScaleQuestion 0.2 and preserves version 1.23.0', () => {
+test('question-library whitelist adds only ScaleQuestion 0.2 and preserves version 1.23.1', () => {
   const options = getQuestionLibraryWhitelist();
   const expected = [
     ...BASELINE_QUESTION_LIBRARY_WHITELIST.map((option) =>
@@ -59,7 +59,7 @@ test('question-library whitelist adds only ScaleQuestion 0.2 and preserves versi
   assert.equal(options.includes('H5P.DragTextPapiJo 1.2'), false);
   assert.deepEqual(
     [library.majorVersion, library.minorVersion, library.patchVersion],
-    [1, 23, 0]
+    [1, 23, 1]
   );
 });
 
